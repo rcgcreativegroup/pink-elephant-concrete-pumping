@@ -1,2 +1,3 @@
-# pink-elephant-concrete-pumping
-Website for Pink Elephant Concrete Pumping
+# Pink Elephant Concrete Pumping
+
+Website files. The site is served from the main branch.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rcgcreativegroup.github.io/pink-elephant-concrete-pumping/sitemap.xml
