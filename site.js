@@ -11,8 +11,8 @@ const menu = $('menu'), nav = $('nav');
 menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
 nav.onclick = e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } };
 
-// Reach check. Numbers are feet. A 40 m class boom: 130 ft up, 117 ft out from the turret centre.
-const BOOM = 117, TURRET = 13, HOSE = 10;
+// Reach check. Numbers are feet. A 40 m class boom: Alliance 40 m: 128 ft up, 115 ft out from the turret centre.
+const BOOM = 115, TURRET = 13, HOSE = 10;
 const scene = $('scene');
 function drawReach() {
   const far = +$('far').value, high = +$('high').value;
@@ -60,6 +60,21 @@ if (scene) {
   $('far').oninput = $('high').oninput = drawReach;
   new ResizeObserver(() => scene.style.fontSize = 14 * 172 / (scene.clientWidth || 500) + 'px').observe(scene);
   drawReach();
+}
+
+// Home video: plays muted and loops on phones and computers; rests when off screen or if motion is reduced
+const film = $('film');
+if (film) {
+  const btn = $('filmBtn');
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { btn.textContent = film.paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent + ' video'); };
+  const go = () => film.play().catch(label);
+  film.muted = true;
+  film.onplay = film.onpause = label;
+  if (stopped) { film.autoplay = false; film.pause(); }
+  btn.onclick = () => { stopped = !film.paused; stopped ? film.pause() : go(); };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!stopped) go(); } else film.pause(); }, { threshold: .15 }).observe(film);
+  label();
 }
 
 // Cost and volume calculator
